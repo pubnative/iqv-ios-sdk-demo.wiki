@@ -1,12 +1,19 @@
 # IQV IOS SDK Integration and Configuration
 
 ## Requirements
-- You will be provided with a parameter set by your account manager. This consists of two string values for appToken and partnerKeyword.
+- You will be provided with a parameter set by your account manager. This consists of 2 string values for appToken and partnerKeyword. In addition your account manager will provide you with zone ids following the type of the ad that you requested. It possible also to request multiple zone ids for each ad type.
 
-- For development and testing you can use these tokens:
+- For development and testing you can use these values:
 
 appToken = "543027b8e954474cbcd9a98481622a3b"
 partnerKeyword = "adsdkexample"
+
+| Ad Type      | Zone ID     |
+| -----------  | ----------- |
+| Banner       | 2           |
+| MRECT        | 3           |
+| Interstitial | 4           |
+| Video        | 6           |
 
 ##  Install HyBid SDK
 1. Select HyBid.framework in this example application project and and simply drag and drop the HyBid.framework file to Embedded Binaries section on your projection configuration page.
