@@ -15,8 +15,21 @@ partnerKeyword = "adsdkexample"
 | Interstitial | 4           |
 | Video        | 6           |
 
-##  Install HyBid SDK
-1. Select HyBid.framework in this example application project and and simply drag and drop the HyBid.framework file to Embedded Binaries section on your projection configuration page.
+##  Integrate HyBid SDK
+
+There are two versions of HyBid iOS SDK ( Dynamic and Static) follow the installation below depending on your need: 
+
+### 1. Dynamic Framework: 
+**Cocoapods:**
+
+```
+pod 'HyBid', '1.4.6'
+```
+Please note that only version 1.4.6 (which is marked as a pre-release) is available for HyBid iqv SDK.
+
+**Manual:**
+
+1. Download HyBid.framework from [here](https://github.com/pubnative/pubnative-hybid-ios-sdk/releases/download/1.4.6/HyBid.framework.zip) and simply drag and drop the HyBid.framework file to Embedded Binaries section on your projection configuration page.
 
 2. Select your target and navigate to the Build Phases. Then, add a Run Script step to your build steps.
 3. Put it after your step to Embed Frameworks, set it to use /bin/sh and enter the following script:
@@ -49,6 +62,12 @@ do
 done
 ````
 
+### 2. Static Framework
+**Manual:**
+
+Download HyBid resources from [here](https://github.com/pubnative/pubnative-hybid-ios-sdk/releases/download/1.4.6/HyBidStatic.zip), unzipped, and drag and drop the `HyBid.framework` file and `OMSDK_Pubnativenet.framework` to Embedded Binaries section on your projection configuration page. In addition, you need to add `iqv.bundle` to the copy bundle resource build phase.
+
+Please check the example code as a reference. 
 
 ## Initialise SDK
 Add the HyBid.framework to your code.
