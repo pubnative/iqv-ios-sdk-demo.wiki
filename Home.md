@@ -217,6 +217,10 @@ Please see the enclosed example app for details on how to use this feature.
 A simple Banner example is implemented in `BannerViewController.m`
 A simple MRECT example is implemented in `MRectViewController.m`
 
-## Interstitials and full screen video
+## Interstitials Ads
 
 An interstitial example is implemented in `InterstitialViewController.m`
+
+## Video Ads
+
+A video example is implemented in `VideoInterstitialViewController.m`
