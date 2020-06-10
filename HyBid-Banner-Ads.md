@@ -1,5 +1,10 @@
 Banner Ads will be rendered using the **HyBid SDK**.
 
+Please see the enclosed example app for details on how to use this feature.
+
+A simple Banner example is implemented in `BannerViewController.m`
+A simple MRECT example is implemented in `MRectViewController.m`
+
 ## Requirements
 
 * **`Ad Zone ID`** from the PubNative Publisher Dashboard
