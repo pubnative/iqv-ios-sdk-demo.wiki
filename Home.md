@@ -231,11 +231,3 @@ If you have to reconfigure HyBid SDK at runtime you can call reconfigure with ne
 * [Banner/MRECT Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Banner-Ads)
 * [Interstitial Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Interstitial-Ads)
 * [Video Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Video-Ads)
-
-## Interstitials Ads
-
-An interstitial example is implemented in `InterstitialViewController.m`
-
-## Video Ads
-
-A video example is implemented in `VideoInterstitialViewController.m`
