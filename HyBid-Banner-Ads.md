@@ -30,6 +30,12 @@ import HyBid
 @property (weak, nonatomic) IBOutlet HyBidBannerAdView *bannerAdView;
 ```
 
+3. **IMPORTANT NOTES**
+- If you create this property via Interface Builder, make sure to set the `adSize` property **before you request the ad**.
+- If you create this property via programmatically, you can set the `adSize` property **at the initialization step**.
+- `HyBidAdSize` supports different sizes such as(SIZE_320x50, SIZE_300x250, SIZE_728x90, etc.) For the full list check the `HyBidAdSize.h` file. _(For the sake of simplicity, we use SIZE320x50.)_
+
+
 ## Requesting and displaying the ad
 
 Use the **`load`** method to request an Ad by, passing your **`Ad Zone ID`** and also your registered view controller as the **`bannerAdView`**'s delegate (**`HyBidAdViewDelegate`**).
