@@ -1,1 +1,1 @@
-TBD
+A video example is implemented in `VideoInterstitialViewController.m`
