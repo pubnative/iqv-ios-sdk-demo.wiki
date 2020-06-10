@@ -228,16 +228,9 @@ If you have to reconfigure HyBid SDK at runtime you can call reconfigure with ne
 
 ### Displaying Ads with HyBid:
 
-* [Banner/MRECT Ads](https://github.com/pubnative/pubnative-hybid-ios-sdk/wiki/HyBid-Banner-Ads)
-* [Interstitial Ads](https://github.com/pubnative/pubnative-hybid-ios-sdk/wiki/HyBid-Interstitial-Ads)
-* [Video Ads](https://github.com/pubnative/pubnative-hybid-ios-sdk/wiki/HyBid-Interstitial-Ads)
-
-Banner Ads will be rendered using the HyBid SDK.
-
-Please see the enclosed example app for details on how to use this feature.
-
-A simple Banner example is implemented in `BannerViewController.m`
-A simple MRECT example is implemented in `MRectViewController.m`
+* [Banner/MRECT Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Banner-Ads)
+* [Interstitial Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Interstitial-Ads)
+* [Video Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Video-Ads)
 
 ## Interstitials Ads
 
