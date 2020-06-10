@@ -36,79 +36,54 @@ import HyBid
 ```
 
 3. **IMPORTANT NOTES**
-- If you create this property via Interface Builder, make sure to set the `adSize` property **before you request the ad**.
-- If you create this property via programmatically, you can set the `adSize` property **at the initialization step**.
-- `HyBidAdSize` supports different sizes such as(SIZE_320x50, SIZE_300x250, SIZE_728x90, etc.) For the full list check the `HyBidAdSize.h` file. _(For the sake of simplicity, we use SIZE320x50.)_
+- `VWAdSize` supports different sizes such askVWAdSizeBanner and kVWAdSizeMediumRectangle. For the full list check the `VWAdSize.h` file. 
 
 
 ## Requesting and displaying the ad
 
-Use the **`load`** method to request an Ad by, passing your **`Ad Zone ID`** and also your registered view controller as the **`bannerAdView`**'s delegate (**`HyBidAdViewDelegate`**).
+Use the **`load`** method to request an Ad by, passing your **`Ad Zone ID`** and also your registered view controller as the **`bannerAdView`**'s delegate (**`VWAdvertViewDelegate`**).
 
 **Swift:**
 ```swift
-self.bannerAdView.load(withZoneID: <YOUR AD ZONE ID HERE>, andWith: self)
+bannerAdView.delegate = self
+bannerAdView.adSize = kVWAdSizeBanner
+let adRequest = VWAdRequest(contentCategoryID: .artsAndEntertainment)
+bannerAdView.loadRequest(withZoneID: "<YOUR AD ZONE ID HERE>", andWith: adRequest)
 ```
 
 **Objective-C:**
 ```objective-c
-[self.bannerAdView loadWithZoneID:<YOUR AD ZONE ID HERE> andWithDelegate:self];
+self.bannerAdView.delegate = self;
+self.bannerAdView.adSize = kVWAdSizeBanner;
+VWAdRequest* adRequest = [VWAdRequest requestWithContentCategoryID:VWContentCategoryNewsAndInformation];
+[self.bannerAdView loadRequestWithZoneID:@"<YOUR AD ZONE ID HERE>" andWithRequest: adRequest];
 ```
 
 **Swift:**
 ```swift
-extension ViewController : HyBidAdViewDelegate
+extension ViewController : VWAdvertViewDelegate
 {
-    func adViewDidLoad(_ adView: HyBidAdView!)
-    {
+    func advertViewDidReceiveAd(_ adView: VWAdvertView) {
         print("Banner Ad View did load:")
     }
     
-    func adView(_ adView: HyBidAdView!, didFailWithError error: Error!)
-    {
-        print("Banner Ad View did fail with error: \(error.localizedDescription)")
+    func advertView(_ adView: VWAdvertView, didFailToReceiveAdWithError error: Error?) {
+        print("Banner Ad View did fail with error: ", error?.localizedDescription ?? "Generic Error")
     }
     
-    func adViewDidTrackClick(_ adView: HyBidAdView!)
-    {
-        print("Banner Ad View did track click:")
-    }
-    
-    func adViewDidTrackImpression(_ adView: HyBidAdView!) 
-    {
-        print("Banner Ad View did track impression:")
-    }
 }
 ```
 
 **Objective-C:**
 ```objective-c
-#pragma mark - HyBidAdViewDelegate
+#pragma mark - VWAdvertViewDelegate
 
-- (void)adViewDidLoad:(HyBidAdView *)adView
-{
+- (void)advertViewDidReceiveAd:(nonnull VWAdvertView *)adView {
     NSLog(@"Banner Ad View did load:");
 }
 
-- (void)adView:(HyBidAdView *)adView didFailWithError:(NSError *)error
-{
+- (void)advertView:(nonnull VWAdvertView *)adView didFailToReceiveAdWithError:(nullable NSError *)error {
     NSLog(@"Banner Ad View did fail with error: %@",error.localizedDescription);
 }
 
-- (void)adViewDidTrackClick:(HyBidAdView *)adView
-{
-    NSLog(@"Banner Ad View did track click:");
-}
-
-- (void)adViewDidTrackImpression:(HyBidAdView *)adView
-{
-    NSLog(@"Banner Ad View did track impression:");
-}
 ```
-
-Once the ad is loaded successfully from the server, the **`HyBidBannerAdView`** will render it and notify when it's ready via the **`adViewDidLoad`** callback. Any error during fetch or rendering will be received via the **`adViewDidFailWithError`** callback.
-
-**`adViewDidTrackImpression`** and **`adViewDidTrackClick`** just notify of clicks and impressions. No code needs to be added there. Use those callbacks in case you want to hide the ad after click or some similar use case.
-
-***
-**[<- Leaderboard Ads](https://github.com/pubnative/pubnative-hybid-ios-sdk/wiki/HyBid-Leaderboard-Ads)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-> MRect Ads](https://github.com/pubnative/pubnative-hybid-ios-sdk/wiki/HyBid-MRect-Ads)**
