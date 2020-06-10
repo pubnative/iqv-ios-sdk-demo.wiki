@@ -42,7 +42,7 @@ self.videoInterstitialAd.delegate = self;
 
 ## Requesting and displaying the ad
 
-1. Use the **`load`** method to request an Ad.
+You can narrow down an ad by specifying contentCategoryID when requesting an ad. Check the `VWContentCategory.h` for the full list of categories. 
 
 **Swift:**
 ```swift
