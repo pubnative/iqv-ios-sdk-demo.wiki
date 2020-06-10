@@ -15,7 +15,7 @@ partnerKeyword = "adsdkexample"
 | Interstitial | 4           |
 | Video        | 6           |
 
-##  Integrate HyBid SDK
+## Integrate HyBid SDK:
 
 There are two versions of HyBid iOS SDK ( Dynamic and Static) follow the installation below depending on your need: 
 
@@ -70,6 +70,7 @@ Download HyBid resources from [here](https://github.com/pubnative/pubnative-hybi
 Please check the example code as a reference. 
 
 ## Initialise SDK
+
 Add the HyBid.framework to your code.
 
 ### Swift:
@@ -101,8 +102,68 @@ HyBid.initWithAppToken("<YOUR_APP_TOKEN_HERE>", "<YOUR_PARTNER_KEYWORD_HERE>") {
     }];
 ```
 
-## Advanced Configurations
+
+### Change configuration at runtime
+
+If you have to reconfigure HyBid SDK at runtime you can call reconfigure with new parameters. These will be used from the next ad requests onwards
+
+```
+[HyBid reconfigure:<#(NSString *)#> withPartnerKeyword:<#(NSString *)#> completion:<#^(BOOL)completion#>];
+```
+
+## Displaying Ads with HyBid:
+
+* [Banner/MRECT Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Banner-Ads)
+* [Interstitial Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Interstitial-Ads)
+* [Video Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Video-Ads)
+
+
+## Advanced Setup:
+
 There are certain parameters that should be configured in the SDK before doing any type of interaction with it. Ensure to configure these parameters only 1 per session.
+
+### CCPA Support
+
+1. to set the U.S. Privacy String use setIABUSPrivacyString method, e.g.
+
+Objective-C
+
+```
+[[VWAdLibrary shared] setIABUSPrivacyString:@"1YYN"];
+```
+
+Swift
+
+```
+VWAdLibrary.shared().setIABUSPrivacyString("1YYN")
+```
+
+2. To read the stored value, use getIABUSPrivacyString method, e.g.
+
+Objective-C
+
+```
+NSString *storedUSPrivacyString = [[VWAdLibrary shared] getIABUSPrivacyString];
+```
+Swift
+
+```
+let storedUSPrivacyString = VWAdLibrary.shared().getIABUSPrivacyString()
+```
+
+3. To remove the stored value, use removeIABUSPrivacyString method, e.g.
+
+Objective-C
+
+```
+[[VWAdLibrary shared] removeIABUSPrivacyString];
+```
+
+Swift
+
+```
+VWAdLibrary.shared().removeIABUSPrivacyString()
+```
 
 ### If your app is COPPA compliant:
 Swift:
@@ -123,6 +184,7 @@ Swift:
 Objective-C:
 
 `[HyBid setTestMode:BOOL];`
+
 
 ### Targeting
 If you want to improve targeting, first configure the HyBidTargetingModel object that you want to pass on and then invoke the following method:
@@ -174,60 +236,3 @@ Objective-C:
         }
     }];
 ```
-
-### CCPA Support
-
-1. to set the U.S. Privacy String use setIABUSPrivacyString method, e.g.
-
-Objective-C
-
-```
-[[VWAdLibrary shared] setIABUSPrivacyString:@"1YYN"];
-```
-
-Swift
-
-```
-VWAdLibrary.shared().setIABUSPrivacyString("1YYN")
-```
-
-2. To read the stored value, use getIABUSPrivacyString method, e.g.
-
-Objective-C
-
-```
-NSString *storedUSPrivacyString = [[VWAdLibrary shared] getIABUSPrivacyString];
-```
-Swift
-
-```
-let storedUSPrivacyString = VWAdLibrary.shared().getIABUSPrivacyString()
-```
-
-3. To remove the stored value, use removeIABUSPrivacyString method, e.g.
-
-Objective-C
-
-```
-[[VWAdLibrary shared] removeIABUSPrivacyString];
-```
-
-Swift
-
-```
-VWAdLibrary.shared().removeIABUSPrivacyString()
-```
-
-## Change configuration at runtime
-
-If you have to reconfigure HyBid SDK at runtime you can call reconfigure with new parameters. These will be used from the next ad requests onwards
-
-```
-[HyBid reconfigure:<#(NSString *)#> withPartnerKeyword:<#(NSString *)#> completion:<#^(BOOL)completion#>];
-```
-
-### Displaying Ads with HyBid:
-
-* [Banner/MRECT Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Banner-Ads)
-* [Interstitial Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Interstitial-Ads)
-* [Video Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Video-Ads)
