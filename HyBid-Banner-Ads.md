@@ -9,7 +9,7 @@ A simple MRECT example is implemented in `MRectViewController.m`
 
 * **`Ad Zone ID`** from the PubNative Publisher Dashboard
 
-## Create a HyBidBannerAdView
+## Create a VWAdvertView
 
 1. Import **`HyBid`** into your class.
 
@@ -23,16 +23,16 @@ import HyBid
 #import <HyBid/HyBid.h>
 ```
 
-2. Create a **`HyBidBannerAdView`** property and initialize it. _(For the sake of simplicity, we use Interface Builder. You can also create the **`HyBidBannerAdView`** property programmatically.)_
+2. Create a **`VWAdvertView`** property and initialize it. _(For the sake of simplicity, we use Interface Builder. You can also create the **`VWAdvertView`** property programmatically.)_
 
 **Swift:**
 ```swift
-@IBOutlet weak var bannerAdView: HyBidBannerAdView!
+@IBOutlet weak var bannerAdView: VWAdvertView!
 ```
 
 **Objective-C:**
 ```objective-c
-@property (weak, nonatomic) IBOutlet HyBidBannerAdView *bannerAdView;
+@property (weak, nonatomic) IBOutlet VWAdvertView *bannerAdView;
 ```
 
 3. **IMPORTANT NOTES**
