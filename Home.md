@@ -1,7 +1,7 @@
 # IQV IOS SDK Integration and Configuration
 
 ## Requirements
-- You will be provided with a parameter set by your account manager. This consists of 2 string values for appToken and partnerKeyword. In addition your account manager will provide you with zone ids following the type of the ad that you requested. It possible also to request multiple zone ids for each ad type.
+- You will be provided with a parameter set by your account manager. This consists of 2 string values for appToken and partnerKeyword. In addition, your account manager will provide you with zone ids following the type of the ad that you requested. It possible also to request multiple zone ids for each ad type.
 
 - For development and testing you can use these values:
 
@@ -66,6 +66,17 @@ done
 **Manual:**
 
 Download HyBid resources from [here](https://github.com/pubnative/pubnative-hybid-ios-sdk/releases/download/1.4.6/HyBidStatic.zip), unzipped, and drag and drop the `HyBid.framework` file and `OMSDK_Pubnativenet.framework` to Embedded Binaries section on your projection configuration page. In addition, you need to add `iqv.bundle` to the copy bundle resource build phase.
+
+**NOTE: Importing the framework**
+The SDK uses a macro to differentiate between dynamic and static framework, use HyBidStatic when importing the static framework (For the sake of simplicity, we will use HyBid for the wiki): 
+
+`
+#ifdef STATIC_LIB
+    #import <HyBidStatic/HyBidStatic.h>
+#else
+    #import <HyBid/HyBid.h>
+#endif
+`
 
 Please check the example code as a reference. 
 
