@@ -38,10 +38,11 @@ import HyBid
 3. **IMPORTANT NOTES**
 - `VWAdSize` supports different sizes such askVWAdSizeBanner and kVWAdSizeMediumRectangle. For the full list check the `VWAdSize.h` file. 
 
-
 ## Requesting and displaying the ad
 
 Use the **`load`** method to request an Ad by, passing your **`Ad Zone ID`** and also your registered view controller as the **`bannerAdView`**'s delegate (**`VWAdvertViewDelegate`**).
+
+You can pass narrow down the ad by specifying contentCategoryID when requesting an ad. Check the `VWContentCategory.h` for the full list of categories. 
 
 **Swift:**
 ```swift
