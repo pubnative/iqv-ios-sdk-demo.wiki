@@ -1,1 +1,116 @@
+Video Interstitial Ads will be rendered using the **HyBid SDK**.
+
 A video example is implemented in `VideoInterstitialViewController.m`
+
+## Requirements
+
+* **`Ad Zone ID`** from the PubNative Publisher Dashboard
+
+## Create and initialize a VWInterstitialVideoAd
+
+1. Import **`HyBid`** into your class.
+
+**Swift:**
+```swift
+import HyBid
+```
+
+**Objective-C:**
+```objective-c
+#import <HyBid/HyBid.h>
+```
+
+2. Create a **`VWInterstitialVideoAd`** property and conform the class to (**`VWInterstitialVideoAdDelegate`**).
+
+**Swift:**
+```swift
+var videoInterstitialAd : VWInterstitialVideoAd!
+self.videoInterstitialAd = VWInterstitialVideoAd()
+videoInterstitial?.allowAudioOnStart = true
+videoInterstitial?.allowAutoPlay = true
+videoInterstitial?.delegate = self
+```
+
+**Objective-C:**
+```objective-c
+@property (nonatomic, strong) VWInterstitialVideoAd *videoAd;
+self.videoInterstitialAd = [VWInterstitialVideoAd new];
+self.videoInterstitialAd.allowAutoPlay = YES;
+self.videoInterstitialAd.allowAudioOnStart = YES;
+self.videoInterstitialAd.delegate = self;
+```
+
+## Requesting and displaying the ad
+
+1. Use the **`load`** method to request an Ad.
+
+**Swift:**
+```swift
+let adRequest = VWVideoAdRequest(contentCategoryID: VWContentCategory.newsAndInformation)
+adRequest.minDuration = 10
+adRequest.maxDuration = 90
+videoInterstitial?.loadRequest(withZoneID: "6", andWith: adRequest)
+```
+
+**Objective-C:**
+```objective-c
+VWVideoAdRequest * adRequest = [VWVideoAdRequest requestWithContentCategoryIDs:@[@(VWContentCategoryPets), @(VWContentCategoryMusic), @(VWContentCategorySports)]];
+adRequest.minDuration = @(10);
+adRequest.maxDuration = @(90);
+[self.videoInterstitialAd loadRequestWithZoneID:@"6" andWithRequest:adRequest];
+```
+
+**Swift:**
+```swift
+extension ViewController : VWInterstitialVideoAdDelegate
+{
+     func interstitialVideoAdReceive(_ interstitialVideoAd: VWInterstitialVideoAd) {
+        print("Video Interstitial did load")
+        interstitialVideoAd.present(from: self)
+    }
+    
+    func interstitialVideoAd(_ interstitialVideoAd: VWInterstitialVideoAd, didFailToReceiveAdWithError error: Error?) {
+        print("Video Interstitial did fail with error: ",error?.localizedDescription)
+        showAlertControllerWithMessage(for: error?.localizedDescription ?? "Something went wrong.")
+    }
+      
+    func interstitialVideoAdWillPresent(_ interstitialVideoAd: VWInterstitialVideoAd) {
+        print("Video Interstitial will present")
+    }
+      
+    func interstitialAdWillDismiss(_ interstitialAd: VWInterstitialAd) {
+        print("Video Interstitial will dismiss")
+    }
+      
+    func interstitialVideoAdDidDismiss(_ interstitialVideoAd: VWInterstitialVideoAd) {
+        print("Video Interstitial did dismiss")
+    }
+}
+```
+
+**Objective-C:**
+```objective-c
+#pragma mark - VWInterstitialVideoAdDelegate
+
+- (void)interstitialVideoAdReceiveAd:(VWInterstitialVideoAd *)interstitialVideoAd {
+    NSLog(@"Video Interstitial Ad did load:");
+    [interstitialVideoAd presentFromViewController:self];
+}
+
+- (void)interstitialVideoAd:(VWInterstitialVideoAd *)interstitialVideoAd didFailToReceiveAdWithError:(NSError *)error {
+    NSLog(@"Video Interstitial Ad did fail with error: %@",error.localizedDescription);
+       [self showAlertControllerWithMessage:error.localizedDescription];
+}
+
+- (void)interstitialVideoAdWillPresentAd:(VWInterstitialVideoAd *)interstitialVideoAd {
+    NSLog(@"Video Interstitial Ad will present:");
+}
+
+- (void)interstitialVideoAdWillDismissAd:(VWInterstitialVideoAd *)interstitialVideoAd {
+    NSLog(@"Video Interstitial Ad will dismiss:");
+}
+
+- (void)interstitialVideoAdDidDismissAd:(VWInterstitialVideoAd *)interstitialVideoAd {
+    NSLog(@"Video Interstitial Ad did dismiss:");
+}
+```
