@@ -226,8 +226,11 @@ If you have to reconfigure HyBid SDK at runtime you can call reconfigure with ne
 [HyBid reconfigure:<#(NSString *)#> withPartnerKeyword:<#(NSString *)#> completion:<#^(BOOL)completion#>];
 ```
 
+### Displaying Ads with HyBid:
 
-## HyBid Banner and MRECT Ads
+* [Banner/MRECT Ads](https://github.com/pubnative/pubnative-hybid-ios-sdk/wiki/HyBid-Banner-Ads)
+* [Interstitial Ads](https://github.com/pubnative/pubnative-hybid-ios-sdk/wiki/HyBid-Interstitial-Ads)
+* [Video Ads](https://github.com/pubnative/pubnative-hybid-ios-sdk/wiki/HyBid-Interstitial-Ads)
 
 Banner Ads will be rendered using the HyBid SDK.
 
