@@ -40,9 +40,9 @@ import HyBid
 
 ## Requesting and displaying the ad
 
-Use the **`load`** method to request an Ad by, passing your **`Ad Zone ID`** and also your registered view controller as the **`bannerAdView`**'s delegate (**`VWAdvertViewDelegate`**).
+Use the **`load`** method to request an Ad by, passing your **`Ad Zone ID`** and also a `VWAdRequest` that you've initialised with a `VWContentCategory`. Make sure to register your view controller as the **`bannerAdView`**'s delegate (**`VWAdvertViewDelegate`**).
 
-You can narrow down the ad by specifying contentCategoryID when requesting an ad. Check the `VWContentCategory.h` for the full list of categories. 
+You can narrow down the ad by specifying `contentCategoryID` when requesting an ad. Check the `VWContentCategory.h` for the full list of categories. 
 
 **Swift:**
 ```swift
