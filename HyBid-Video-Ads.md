@@ -20,7 +20,7 @@ import HyBid
 #import <HyBid/HyBid.h>
 ```
 
-2. Create a **`VWInterstitialVideoAd`** property and conform it to the (**`VWInterstitialVideoAdDelegate`**).
+2. Create a **`VWInterstitialVideoAd`** property and conform it to the **`VWInterstitialVideoAdDelegate`**.
 
 **Swift:**
 ```swift
