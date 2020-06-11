@@ -24,8 +24,8 @@ import HyBid
 
 **Swift:**
 ```swift
-var videoInterstitialAd : VWInterstitialVideoAd?
-videoInterstitialAd = VWInterstitialVideoAd()
+var videoInterstitial : VWInterstitialVideoAd?
+videoInterstitial = VWInterstitialVideoAd()
 videoInterstitial?.allowAudioOnStart = true
 videoInterstitial?.allowAutoPlay = true
 videoInterstitial?.delegate = self
