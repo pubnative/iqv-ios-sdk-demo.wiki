@@ -20,7 +20,7 @@ import HyBid
 #import <HyBid/HyBid.h>
 ```
 
-2. Create a **`VWInterstitialVideoAd`** property and conform the class to (**`VWInterstitialVideoAdDelegate`**).
+2. Create a **`VWInterstitialVideoAd`** property and conform it to the (**`VWInterstitialVideoAdDelegate`**).
 
 **Swift:**
 ```swift
@@ -41,6 +41,8 @@ self.videoInterstitialAd.delegate = self;
 ```
 
 ## Requesting and displaying the ad
+
+Use the **`loadRequest`** method to request an Ad by, passing your **`Ad Zone ID`** and also a `VWVideoAdRequest` that you've initialised with a `VWContentCategory`.
 
 You can narrow down an ad by specifying contentCategoryID when requesting an ad. Check the `VWContentCategory.h` for the full list of categories. 
 
