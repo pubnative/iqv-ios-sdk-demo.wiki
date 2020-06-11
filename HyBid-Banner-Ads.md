@@ -2,9 +2,9 @@ Banner Ads will be rendered using the **HyBid SDK**.
 
 Please see the enclosed example app for details on how to use this feature.
 
-A simple Banner example is implemented in `BannerViewController.m` for **Objective-C** and in `BannerViewController.swift` for **Swift**.
+A simple Banner example is implemented in `BannerViewController.h/m` for **Objective-C** and in `BannerViewController.swift` for **Swift**.
 
-A simple MRect example is implemented in `MRectViewController.m` for **Objective-C** and in `MRectViewController.swift` for **Swift**.
+A simple MRect example is implemented in `MRectViewController.h/m` for **Objective-C** and in `MRectViewController.swift` for **Swift**.
 
 ## Requirements
 
