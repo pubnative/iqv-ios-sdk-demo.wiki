@@ -254,6 +254,6 @@ HyBid.initWithAppToken("<YOUR_APP_TOKEN_HERE>", "<YOUR_PARTNER_KEYWORD_HERE>") {
 
 ## Displaying Ads with HyBid:
 
-* [Banner/MRECT/Leaderboard Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Banner-Ads)
+* [Banner/MRect/Leaderboard Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Banner-Ads)
 * [Interstitial Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Interstitial-Ads)
 * [Video Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Video-Ads)
