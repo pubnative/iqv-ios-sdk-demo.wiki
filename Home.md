@@ -1,12 +1,12 @@
 # IQV IOS SDK Integration and Configuration
 
 ## Requirements
-- You will be provided with a parameter set by your account manager. This consists of 2 string values for appToken and partnerKeyword. In addition, your account manager will provide you with zone ids following the type of the ad that you requested. It possible also to request multiple zone ids for each ad type.
+- You will be provided with a parameter set by your account manager. This consists of 2 string values for `appToken` and `partnerKeyword`. In addition, your account manager will provide you with Zone IDs following the type of the ad that you requested. It possible also to request multiple Zone IDs for each ad type.
 
 - For development and testing you can use these values:
 
-appToken = "543027b8e954474cbcd9a98481622a3b"
-partnerKeyword = "adsdkexample"
+`appToken` = "543027b8e954474cbcd9a98481622a3b"
+`partnerKeyword` = "adsdkexample"
 
 | Ad Type      | Zone ID     |
 | -----------  | ----------- |
@@ -17,24 +17,33 @@ partnerKeyword = "adsdkexample"
 
 ## Integrate HyBid SDK:
 
-There are two versions of HyBid iOS SDK ( Dynamic and Static) follow the installation below depending on your need: 
+There are two versions of HyBid iOS SDK (Dynamic and Static). Follow the installation below depending on your need: 
 
-### 1. Dynamic Framework: 
+### 1. Dynamic Framework:
+ 
 **Cocoapods:**
 
-```
+* If you're using [CocoaPods](https://cocoapods.org), you can add the following line to your `Podfile`.
+
+```ruby
 pod 'HyBid', '1.4.6'
 ```
-Please note that only version 1.4.6 (which is marked as a pre-release) is available for HyBid iqv SDK.
+***_Please note that only version 1.4.6 (which is marked as a pre-release) is available for HyBid IQV SDK._**
+
+or
 
 **Manual:**
 
-1. Download HyBid.framework from [here](https://github.com/pubnative/pubnative-hybid-ios-sdk/releases/download/1.4.6/HyBid.framework.zip) and simply drag and drop the HyBid.framework file to Embedded Binaries section on your projection configuration page.
+Download `HyBid.framework` from [here](https://github.com/pubnative/pubnative-hybid-ios-sdk/releases/download/1.4.6/HyBid.framework.zip) and simply drag and drop the `HyBid.framework` file to **Embedded Binaries** section on your projection configuration page.
 
-2. Select your target and navigate to the Build Phases. Then, add a Run Script step to your build steps.
-3. Put it after your step to Embed Frameworks, set it to use /bin/sh and enter the following script:
+1. Select your target and navigate to the **Build Phases**. Then, add a **Run Script** step to your build steps.
 
-```APP_PATH="${TARGET_BUILD_DIR}/${WRAPPER_NAME}"
+![](https://github.com/pubnative/pubnative-ios-sdk/blob/master/wiki-images/Add-Run-Script.png)
+
+2. Put it after your step to Embed Frameworks, set it to use `/bin/sh` and enter the following script:
+
+```shell
+APP_PATH="${TARGET_BUILD_DIR}/${WRAPPER_NAME}"
 
 find "$APP_PATH" -name 'HyBid.framework' -type d | while read -r FRAMEWORK
 do
@@ -60,42 +69,45 @@ do
     mv "$FRAMEWORK_EXECUTABLE_PATH-merged" "$FRAMEWORK_EXECUTABLE_PATH"
 
 done
-````
+```
 
 ### 2. Static Framework
+
 **Manual:**
 
 Download HyBid resources from [here](https://github.com/pubnative/pubnative-hybid-ios-sdk/releases/download/1.4.6/HyBidStatic.zip), unzipped, and drag and drop the `HyBid.framework` file and `OMSDK_Pubnativenet.framework` to Embedded Binaries section on your projection configuration page. In addition, you need to add `iqv.bundle` to the copy bundle resource build phase.
 
 **NOTE: Importing the framework**
-The SDK uses a macro to differentiate between dynamic and static framework, use HyBidStatic when importing the static framework (For the sake of simplicity, we will use HyBid for the wiki): 
+The SDK uses a macro to differentiate between dynamic and static framework, use `HyBidStatic` when importing the static framework (For the sake of simplicity, we will use HyBid for the wiki): 
 
-`
+```
 #ifdef STATIC_LIB
     #import <HyBidStatic/HyBidStatic.h>
 #else
     #import <HyBid/HyBid.h>
 #endif
-`
+```
 
 Please check the example code as a reference. 
 
 ## Initialise SDK
 
-Add the HyBid.framework to your code.
+Add the **`HyBid.framework`** to your code.
 
-### Swift:
-
+**Swift:**
+```swift
 import HyBid
-### Objective-C:
-
-`#import <HyBid/HyBid.h>`
-
-In order to initialize a request, you must call init() before requesting for ads.
-
-### Swift:
-
 ```
+
+**Objective-C:**
+```objective-c
+#import <HyBid/HyBid.h>
+```
+
+In order to initialize a request, you must call `init()` before requesting for ads.
+
+**Swift:**
+```swift
 HyBid.initWithAppToken("<YOUR_APP_TOKEN_HERE>", "<YOUR_PARTNER_KEYWORD_HERE>") { (success) in
             if (success) {
                 print("HyBid Successfully Initialized")
@@ -103,9 +115,8 @@ HyBid.initWithAppToken("<YOUR_APP_TOKEN_HERE>", "<YOUR_PARTNER_KEYWORD_HERE>") {
         }
 ```
 
-### Objective-C:
-
-```
+**Objective-C:**
+```objective-c
 [HyBid initWithAppToken:@"<YOUR_APP_TOKEN_HERE>" withPartnerKeyword:@"<YOUR_PARTNER_KEYWORD_HERE>" completion:^(BOOL success) {
         if (success) {
             NSLog(@"HyBid initialisation completed");
@@ -116,18 +127,11 @@ HyBid.initWithAppToken("<YOUR_APP_TOKEN_HERE>", "<YOUR_PARTNER_KEYWORD_HERE>") {
 
 ### Change configuration at runtime
 
-If you have to reconfigure HyBid SDK at runtime you can call reconfigure with new parameters. These will be used from the next ad requests onwards
+If you have to reconfigure HyBid SDK at runtime you can call `reconfigure()` with new parameters. These will be used from the next ad requests onwards
 
 ```
 [HyBid reconfigure:<#(NSString *)#> withPartnerKeyword:<#(NSString *)#> completion:<#^(BOOL)completion#>];
 ```
-
-## Displaying Ads with HyBid:
-
-* [Banner/MRECT Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Banner-Ads)
-* [Interstitial Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Interstitial-Ads)
-* [Video Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Video-Ads)
-
 
 ## Advanced Setup:
 
@@ -135,74 +139,72 @@ There are certain parameters that should be configured in the SDK before doing a
 
 ### CCPA Support
 
-1. to set the U.S. Privacy String use setIABUSPrivacyString method, e.g.
+1. To set the U.S. Privacy String use setIABUSPrivacyString method, e.g.
 
-Objective-C
-
-```
+**Objective-C:**
+```objective-c
 [[VWAdLibrary shared] setIABUSPrivacyString:@"1YYN"];
 ```
 
-Swift
-
-```
+**Swift:**
+```swift
 VWAdLibrary.shared().setIABUSPrivacyString("1YYN")
 ```
 
 2. To read the stored value, use getIABUSPrivacyString method, e.g.
 
-Objective-C
-
-```
+**Objective-C:**
+```objective-c
 NSString *storedUSPrivacyString = [[VWAdLibrary shared] getIABUSPrivacyString];
 ```
-Swift
 
-```
+**Swift:**
+```swift
 let storedUSPrivacyString = VWAdLibrary.shared().getIABUSPrivacyString()
 ```
 
 3. To remove the stored value, use removeIABUSPrivacyString method, e.g.
 
-Objective-C
-
-```
+**Objective-C:**
+```objective-c
 [[VWAdLibrary shared] removeIABUSPrivacyString];
 ```
 
-Swift
-
-```
+**Swift:**
+```swift
 VWAdLibrary.shared().removeIABUSPrivacyString()
 ```
 
 ### If your app is COPPA compliant:
-Swift:
 
-`HyBid.setCoppa(Bool)`
+**Swift:**
+```swift
+HyBid.setCoppa(Bool)
+```
 
-Objective-C:
-
-`[HyBid setCoppa:BOOL];`
-
+**Objective-C:**
+```objective-c
+[HyBid setCoppa:BOOL];
+```
 ### Test Mode
 In development, you should set Test Mode as true for our SDK and disable it in the release. It allows not to track impressions and tracks on the server side of development application:
 
-Swift:
+**Swift:**
+```swift
+HyBid.setTestMode(Bool)
+```
 
-`HyBid.setTestMode(Bool)`
-
-Objective-C:
-
-`[HyBid setTestMode:BOOL];`
-
+**Objective-C:**
+```objective-c
+[HyBid setTestMode:BOOL];
+```
 
 ### Targeting
-If you want to improve targeting, first configure the HyBidTargetingModel object that you want to pass on and then invoke the following method:
 
-Swift:
+If you want to improve targeting, first configure the **`HyBidTargetingModel`** object that you want to pass on and then invoke the following method:
 
-```
+**Swift:**
+```swift
 var targeting = HyBidTargetingModel()
 targeting.age = <AGE>
 targeting.interests = <ARRAY_OF_THE_INTERESTS>
@@ -210,40 +212,48 @@ targeting.gender = "<GENDER>"     // "f" for female, "m" for male
 HyBid.setTargeting(targeting)
 ```
 
-Objective-C:
-
-```HyBidTargetingModel *targeting = [[HyBidTargetingModel alloc] init];
+**Objective-C:**
+```objective-c
+HyBidTargetingModel *targeting = [[HyBidTargetingModel alloc] init];
 targeting.age = <AGE>;
 targeting.interests = <ARRAY_OF_THE_INTERESTS>;
 targeting.gender = "<GENDER>";     // "f" for female, "m" for male
 [HyBid setTargeting:targeting];
 ```
 
-### Logging
-You can control the level of log that you want to see in your console. As default HyBidLogger is set to HyBidLogLevelDebug. There are 5 HyBidLogLevels;
+## Logging
 
-HyBidLogLevelNone
-HyBidLogLevelError
-HyBidLogLevelWarning
-HyBidLogLevelInfo
-HyBidLogLevelDebug
+You can control the level of log that you want to see in your console. As default **`HyBidLogger`** is set to **`HyBidLogLevelDebug`**. There are 5 HyBidLogLevels;
+- HyBidLogLevelNone
+- HyBidLogLevelError
+- HyBidLogLevelWarning
+- HyBidLogLevelInfo
+- HyBidLogLevelDebug
+
 If you want to set a different HyBidLogLevel in your app, the best place is to do it in the HyBid initialization part.
 
-Swift:
-
-```HyBid.initWithAppToken("<YOUR_APP_TOKEN_HERE>") { (success) in
+**Swift:**
+```swift
+HyBid.initWithAppToken("<YOUR_APP_TOKEN_HERE>", "<YOUR_PARTNER_KEYWORD_HERE>") { (success) in
             if (success) {
                 HyBidLogger.setLogLevel(HyBidLogLevelDebug)
                 print("HyBid Successfully Initialized")
             }
         }
 ```
-Objective-C:
 
-``` [HyBid initWithAppToken:@"<YOUR_APP_TOKEN_HERE>" completion:^(BOOL success) {
+**Objective-C:**
+```objective-c
+[HyBid initWithAppToken:@"<YOUR_APP_TOKEN_HERE>" withPartnerKeyword:@"<YOUR_PARTNER_KEYWORD_HERE>" completion:^(BOOL success) {
         if (success) {
             [HyBidLogger setLogLevel:HyBidLogLevelDebug];
             NSLog(@"HyBid initialisation completed");
         }
     }];
 ```
+
+## Displaying Ads with HyBid:
+
+* [Banner/MRECT/Leaderboard Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Banner-Ads)
+* [Interstitial Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Interstitial-Ads)
+* [Video Ads](https://github.com/pubnative/iqv-ios-sdk-demo/wiki/HyBid-Video-Ads)
