@@ -25,7 +25,7 @@ import HyBid
 **Swift:**
 ```swift
 var videoInterstitialAd : VWInterstitialVideoAd!
-self.videoInterstitialAd = VWInterstitialVideoAd()
+videoInterstitialAd = VWInterstitialVideoAd()
 videoInterstitial?.allowAudioOnStart = true
 videoInterstitial?.allowAutoPlay = true
 videoInterstitial?.delegate = self
@@ -33,7 +33,7 @@ videoInterstitial?.delegate = self
 
 **Objective-C:**
 ```objective-c
-@property (nonatomic, strong) VWInterstitialVideoAd *videoAd;
+@property (nonatomic, strong) VWInterstitialVideoAd *videoInterstitialAd;
 self.videoInterstitialAd = [VWInterstitialVideoAd new];
 self.videoInterstitialAd.allowAutoPlay = YES;
 self.videoInterstitialAd.allowAudioOnStart = YES;
