@@ -1,6 +1,6 @@
 Interstitial Ads will be rendered using the **HyBid SDK**.
 
-An interstitial example is implemented in `InterstitialViewController.m`
+An interstitial example is implemented in `InterstitialViewController.m` for **Objective-C** and in `BannerViewController.swift` for **Swift**.
 
 ## Requirements
 
