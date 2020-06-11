@@ -75,7 +75,7 @@ done
 
 **Manual:**
 
-Download HyBid resources from [here](https://github.com/pubnative/pubnative-hybid-ios-sdk/releases/download/1.4.6/HyBidStatic.zip), unzipped, and drag and drop the `HyBid.framework` file and `OMSDK_Pubnativenet.framework` to **Embedded Binaries** section on your projection configuration page. In addition, you need to add `iqv.bundle` to the **Copy Bundle Resource** in **Build Phase**.
+Download HyBid resources from [here](https://github.com/pubnative/pubnative-hybid-ios-sdk/releases/download/1.4.6/HyBidStatic.zip), unzipped, and drag and drop the `HyBid.framework` file and `OMSDK_Pubnativenet.framework` to **Embedded Binaries** section on your projection configuration page. In addition, you need to add `iqv.bundle` to the **Copy Bundle Resource** in **Build Phases**.
 
 **NOTE: Importing the framework**
 
