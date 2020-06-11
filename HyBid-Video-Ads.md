@@ -73,7 +73,6 @@ extension ViewController : VWInterstitialVideoAdDelegate
     
     func interstitialVideoAd(_ interstitialVideoAd: VWInterstitialVideoAd, didFailToReceiveAdWithError error: Error?) {
         print("Video Interstitial did fail with error: ",error?.localizedDescription)
-        showAlertControllerWithMessage(for: error?.localizedDescription ?? "Something went wrong.")
     }
       
     func interstitialVideoAdWillPresent(_ interstitialVideoAd: VWInterstitialVideoAd) {
@@ -101,7 +100,6 @@ extension ViewController : VWInterstitialVideoAdDelegate
 
 - (void)interstitialVideoAd:(VWInterstitialVideoAd *)interstitialVideoAd didFailToReceiveAdWithError:(NSError *)error {
     NSLog(@"Video Interstitial Ad did fail with error: %@",error.localizedDescription);
-       [self showAlertControllerWithMessage:error.localizedDescription];
 }
 
 - (void)interstitialVideoAdWillPresentAd:(VWInterstitialVideoAd *)interstitialVideoAd {
