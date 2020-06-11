@@ -1,6 +1,6 @@
 Video Interstitial Ads will be rendered using the **HyBid SDK**.
 
-A video example is implemented in `VideoInterstitialViewController.m` / `VideoInterstitialViewController.swift`
+A video example is implemented in `VideoInterstitialViewController.m` for **Objective-C** and in `VideoInterstitialViewController.swift` for **Swift**.
 
 ## Requirements
 
