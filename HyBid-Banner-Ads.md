@@ -2,15 +2,15 @@ Banner Ads will be rendered using the **HyBid SDK**.
 
 Please see the enclosed example app for details on how to use this feature.
 
-A simple Banner example is implemented in `BannerViewController.m` for **Objective-C** and in `BannerViewController.swift` for **Swift** using `VWAdvertView`.
+A simple Banner example is implemented in `BannerViewController.m` for **Objective-C** and in `BannerViewController.swift` for **Swift**.
 
-A simple MRect example is implemented in `MRectViewController.m` for **Objective-C** and in `MRectViewController.swift` for **Swift** using `HyBidAdView`.
+A simple MRect example is implemented in `MRectViewController.m` for **Objective-C** and in `MRectViewController.swift` for **Swift**.
 
 ## Requirements
 
 * **`Ad Zone ID`** from the PubNative Publisher Dashboard
 
-## Create a VWAdvertView
+## Create a HyBidAdView
 
 1. Import **`HyBid`** into your class.
 
@@ -24,68 +24,116 @@ import HyBid
 #import <HyBid/HyBid.h>
 ```
 
-2. Create a **`VWAdvertView`** property and initialize it. _(For the sake of simplicity, we use Interface Builder. You can also create the **`VWAdvertView`** property programmatically.)_
+2. Create a **`HyBidAdView`** property and initialize it. _(For the sake of simplicity, we use Interface Builder. You can also create the **`HyBidAdView`** property programmatically.)_
+
+**IMPORTANT NOTES**
+- If you create this property via Interface Builder, make sure to set the `adSize` property **before you request the ad**.
+- If you create this property via programmatically, you can set the `adSize` property **at the initialization step**.
+- `HyBidAdSize` supports different sizes such as(SIZE_320x50, SIZE_300x250, SIZE_728x90, etc.) For the full list check the `HyBidAdSize.h` file. _(For the sake of simplicity, we use SIZE320x50.)_
 
 **Swift:**
 ```swift
-@IBOutlet weak var bannerAdView: VWAdvertView!
+// Interface Builder
+
+@IBOutlet weak var bannerAdView: HyBidAdView!
+//....
+//...
+self.bannerAdView.adSize = HyBidAdSize.size_320x50
+//...
+//....
+
+// Programmatically
+
+var bannerAdView = HyBidAdView(size: HyBidAdSize.size_320x50)
 ```
 
 **Objective-C:**
 ```objective-c
-@property (weak, nonatomic) IBOutlet VWAdvertView *bannerAdView;
-```
 
-**IMPORTANT NOTE**
-- `VWAdSize` supports different sizes such askVWAdSizeBanner and kVWAdSizeMediumRectangle. For the full list check the `VWAdSize.h` file. 
+// Interface Builder
+
+@property (weak, nonatomic) IBOutlet HyBidAdView *bannerAdView;
+//....
+//...
+self.bannerAdView.adSize = HyBidAdSize.SIZE_320x50
+//...
+//....
+
+// Programmatically
+
+@property (nonatomic, strong) HyBidAdView *bannerAdView;
+//....
+//...
+self.bannerAdView = [[HyBidAdView alloc] initWithSize:HyBidAdSize.SIZE_320x50];
+//...
+//....
+```
 
 ## Requesting and displaying the ad
 
-Use the **`load`** method to request an Ad by, passing your **`Ad Zone ID`** and also a `VWAdRequest` that you've initialised with a `VWContentCategory`. Make sure to register your view controller as the **`bannerAdView`**'s delegate (**`VWAdvertViewDelegate`**).
-
-You can narrow down the ad by specifying `contentCategoryID` when requesting an ad. Check the `VWContentCategory.h` for the full list of categories. 
+Use the **`load`** method to request an Ad by, passing your **`Ad Zone ID`** and also your registered view controller as the **`bannerAdView`**'s delegate (**`HyBidAdViewDelegate`**).
 
 **Swift:**
 ```swift
-bannerAdView.delegate = self
-bannerAdView.adSize = kVWAdSizeBanner
-let adRequest = VWAdRequest(contentCategoryID: .artsAndEntertainment)
-bannerAdView.loadRequest(withZoneID: "<YOUR AD ZONE ID HERE>", andWith: adRequest)
+self.bannerAdView.load(withZoneID: <YOUR AD ZONE ID HERE>, andWith: self)
 ```
 
 **Objective-C:**
 ```objective-c
-self.bannerAdView.delegate = self;
-self.bannerAdView.adSize = kVWAdSizeBanner;
-VWAdRequest* adRequest = [VWAdRequest requestWithContentCategoryID:VWContentCategoryNewsAndInformation];
-[self.bannerAdView loadRequestWithZoneID:@"<YOUR AD ZONE ID HERE>" andWithRequest: adRequest];
+[self.bannerAdView loadWithZoneID:<YOUR AD ZONE ID HERE> andWithDelegate:self];
 ```
 
 **Swift:**
 ```swift
-extension ViewController : VWAdvertViewDelegate
+extension ViewController : HyBidAdViewDelegate
 {
-    func advertViewDidReceiveAd(_ adView: VWAdvertView) {
+    func adViewDidLoad(_ adView: HyBidAdView!)
+    {
         print("Banner Ad View did load:")
     }
     
-    func advertView(_ adView: VWAdvertView, didFailToReceiveAdWithError error: Error?) {
-        print("Banner Ad View did fail with error: ", error?.localizedDescription ?? "Generic Error")
+    func adView(_ adView: HyBidAdView!, didFailWithError error: Error!)
+    {
+        print("Banner Ad View did fail with error: \(error.localizedDescription)")
     }
     
+    func adViewDidTrackClick(_ adView: HyBidAdView!)
+    {
+        print("Banner Ad View did track click:")
+    }
+    
+    func adViewDidTrackImpression(_ adView: HyBidAdView!) 
+    {
+        print("Banner Ad View did track impression:")
+    }
 }
 ```
 
 **Objective-C:**
 ```objective-c
-#pragma mark - VWAdvertViewDelegate
+#pragma mark - HyBidAdViewDelegate
 
-- (void)advertViewDidReceiveAd:(nonnull VWAdvertView *)adView {
+- (void)adViewDidLoad:(HyBidAdView *)adView
+{
     NSLog(@"Banner Ad View did load:");
 }
 
-- (void)advertView:(nonnull VWAdvertView *)adView didFailToReceiveAdWithError:(nullable NSError *)error {
+- (void)adView:(HyBidAdView *)adView didFailWithError:(NSError *)error
+{
     NSLog(@"Banner Ad View did fail with error: %@",error.localizedDescription);
 }
 
+- (void)adViewDidTrackClick:(HyBidAdView *)adView
+{
+    NSLog(@"Banner Ad View did track click:");
+}
+
+- (void)adViewDidTrackImpression:(HyBidAdView *)adView
+{
+    NSLog(@"Banner Ad View did track impression:");
+}
 ```
+
+Once the ad is loaded successfully from the server, the **`HyBidBannerAdView`** will render it and notify when it's ready via the **`adViewDidLoad`** callback. Any error during fetch or rendering will be received via the **`adViewDidFailWithError`** callback.
+
+**`adViewDidTrackImpression`** and **`adViewDidTrackClick`** just notify of clicks and impressions. No code needs to be added there. Use those callbacks in case you want to hide the ad after click or some similar use case.
