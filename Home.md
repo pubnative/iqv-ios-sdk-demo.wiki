@@ -140,7 +140,7 @@ There are certain parameters that should be configured in the SDK before doing a
 
 ### CCPA Support
 
-1. To set the U.S. Privacy String use setIABUSPrivacyString method, e.g.
+1. To set the U.S. Privacy String use `setIABUSPrivacyString` method, e.g.
 
 **Objective-C:**
 ```objective-c
@@ -152,28 +152,28 @@ There are certain parameters that should be configured in the SDK before doing a
 VWAdLibrary.shared().setIABUSPrivacyString("1YYN")
 ```
 
-2. To read the stored value, use getIABUSPrivacyString method, e.g.
-
-**Objective-C:**
-```objective-c
-NSString *storedUSPrivacyString = [[VWAdLibrary shared] getIABUSPrivacyString];
-```
+2. To read the stored value, use `getIABUSPrivacyString` method, e.g.
 
 **Swift:**
 ```swift
 let storedUSPrivacyString = VWAdLibrary.shared().getIABUSPrivacyString()
 ```
 
-3. To remove the stored value, use removeIABUSPrivacyString method, e.g.
-
 **Objective-C:**
 ```objective-c
-[[VWAdLibrary shared] removeIABUSPrivacyString];
+NSString *storedUSPrivacyString = [[VWAdLibrary shared] getIABUSPrivacyString];
 ```
+
+3. To remove the stored value, use `removeIABUSPrivacyString` method, e.g.
 
 **Swift:**
 ```swift
 VWAdLibrary.shared().removeIABUSPrivacyString()
+```
+
+**Objective-C:**
+```objective-c
+[[VWAdLibrary shared] removeIABUSPrivacyString];
 ```
 
 ### If your app is COPPA compliant:
