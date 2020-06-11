@@ -21,7 +21,7 @@ There are two versions of HyBid iOS SDK (Dynamic Framework and Static Framework)
 
 ### 1. Dynamic Framework:
  
-**Cocoapods:**
+**CocoaPods:**
 
 * If you're using [CocoaPods](https://cocoapods.org), you can add the following line to your `Podfile`.
 
