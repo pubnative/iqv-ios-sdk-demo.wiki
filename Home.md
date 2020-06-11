@@ -128,7 +128,7 @@ HyBid.initWithAppToken("<YOUR_APP_TOKEN_HERE>", "<YOUR_PARTNER_KEYWORD_HERE>") {
 
 ### Change configuration at runtime
 
-If you have to reconfigure HyBid SDK at runtime you can call `reconfigure()` with new parameters. These will be used from the next ad requests onwards
+If you have to reconfigure HyBid SDK at runtime, you can call `reconfigure()` with new parameters. These will be used from the next ad requests onwards
 
 ```
 [HyBid reconfigure:<#(NSString *)#> withPartnerKeyword:<#(NSString *)#> completion:<#^(BOOL)completion#>];
@@ -142,14 +142,14 @@ There are certain parameters that should be configured in the SDK before doing a
 
 1. To set the U.S. Privacy String use `setIABUSPrivacyString` method, e.g.
 
-**Objective-C:**
-```objective-c
-[[VWAdLibrary shared] setIABUSPrivacyString:@"1YYN"];
-```
-
 **Swift:**
 ```swift
 VWAdLibrary.shared().setIABUSPrivacyString("1YYN")
+```
+
+**Objective-C:**
+```objective-c
+[[VWAdLibrary shared] setIABUSPrivacyString:@"1YYN"];
 ```
 
 2. To read the stored value, use `getIABUSPrivacyString` method, e.g.
