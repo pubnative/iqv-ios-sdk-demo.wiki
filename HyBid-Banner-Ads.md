@@ -35,7 +35,7 @@ import HyBid
 @property (weak, nonatomic) IBOutlet VWAdvertView *bannerAdView;
 ```
 
-3. **IMPORTANT NOTES**
+**IMPORTANT NOTES**
 - `VWAdSize` supports different sizes such askVWAdSizeBanner and kVWAdSizeMediumRectangle. For the full list check the `VWAdSize.h` file. 
 
 ## Requesting and displaying the ad
