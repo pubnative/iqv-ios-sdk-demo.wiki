@@ -90,6 +90,7 @@ extension ViewController : HyBidAdViewDelegate
     func adViewDidLoad(_ adView: HyBidAdView!)
     {
         print("Banner Ad View did load:")
+        adView.show()
     }
     
     func adView(_ adView: HyBidAdView!, didFailWithError error: Error!)
@@ -116,6 +117,7 @@ extension ViewController : HyBidAdViewDelegate
 - (void)adViewDidLoad:(HyBidAdView *)adView
 {
     NSLog(@"Banner Ad View did load:");
+    [adView show];
 }
 
 - (void)adView:(HyBidAdView *)adView didFailWithError:(NSError *)error
