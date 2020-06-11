@@ -17,7 +17,7 @@
 
 ## Integrate HyBid SDK:
 
-There are two versions of HyBid iOS SDK (Dynamic and Static). Follow the installation below depending on your need: 
+There are two versions of HyBid iOS SDK (Dynamic Framework and Static Framework). Follow the installation below depending on your need: 
 
 ### 1. Dynamic Framework:
  
