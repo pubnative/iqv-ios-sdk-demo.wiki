@@ -114,3 +114,7 @@ extension ViewController : VWInterstitialVideoAdDelegate
     NSLog(@"Video Interstitial Ad did dismiss:");
 }
 ```
+
+Once the ad is loaded successfully from the server, the **`VWInterstitialVideoAd`** will render it and notify when it's ready via the **`interstitialVideoAdReceiveAd`** callback. Any error during fetch or rendering will be received via the **`interstitialVideoAd:didFailToReceiveAdWithError`** callback.
+
+**`interstitialVideoAdWillPresentAd `**, **`interstitialVideoAdWillDismissAd `** **`interstitialVideoAdDidDismissAd `** callbacks are notify presenting and dismissal of the VideoInterstitial. No code needs to be added there. Use those callbacks in case you want to hide the ad after click or some similar use case.
